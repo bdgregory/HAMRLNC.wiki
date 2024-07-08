@@ -3,46 +3,52 @@
 | Command | Description |
 | :---: | :---: |
 | Required |
-| -o | <output directory\> name of the directory where you would like your hamrlinc run output files to be saved |
-| -c | <filenames for each fastq.csv\> a csv file that corresponds each SRA ID (or name of fastq file) to your desired nomenclature for each read. An example file is provided in the pipeline repo |
-| -g | <reference genome.fa\> a fasta file of the genome of the model organism |
-| -i | <reference genome annotation.gff3\> a gff3 file of the genome of the model organism, note we require gff3 instead of gtf |
-| -l | <read length\> an integer, the read length of this sequencing experiment, if non-unanimous use the shortest length |
-| -s | <genome size in bp\> an integer, the number of base pairs of the genome of this model organism |
+| -o | \<pipeline output directory\> <br> name of the directory where you would like your hamrlnc run to be |
+| -c | \<filenames for each fastq.csv\> <br> a csv file that corresponds each srr code (or name of fastq file) to your desired nomenclature for each read |
+| -g | \<reference genome.fa> <br> a fasta file of the genome of the model organism |
+| -i | \<reference genome annotation.gff3> <br> a gff3 file of the genome of the model organism, note we require gff3 instead of gtf |
+| `-l` | \<read length\> <br> an integer, the read length of this sequencing experiment, if non-unanimous use the shortest length |
 | Optional |
-| -n | \[number of threads\] default=4 |
-| -d | \[raw fastq folder\] a path to a folder containing raw fastq files if needed, in such case, -c csv should have each fastq file as key |
-| -a | \[use Tophat2 instead of STAR\] default uses STAR |
-| -b | \[Tophat2 library choice: fr-unstranded, fr-firststrand, fr-secondstrand\] default=fr-firststrand |
-| -f | \[filter\] default=filter_SAM_number_hits.pl |
-| -k | \[activates modification analysis (left arm)\] |
-| -p | \[activates lincRNA identification (inner right arm)\] |
-| -u | \[activates regular featurecount (outer right arm)\] |
-| -v | \[evolinc option: M or MO\] default=M |
-| -Q | \[HAMR: minimum qualuty score\] default=30 |
-| -C | \[HAMR: minimum coverage\] default=10 |
-| -E | \[HAMR: sequencing error\] default=0.01 |
-| -P | \[HAMR: maximum p-value\] default=1 |
-| -F | \[HAMR: maximum FDR\] default=0.05 |
+| -n | \[number of threads\] <br> default=4 |
+| -d | \[raw fastq folder\] <br> default=NA |
+| -t | \[trim raw fastq\] <br> default=false |
+| -D | \[raw bam folder\] <br> default=NA |
+| -b | \[sort raw bam\] <br> default=false |
+| `-I` | \[STAR genome index folder\] <br> default=NA |
+| -k | \[activate modification annotation workflow\] <br> default=false |
+| -p | \[activate lncRNA annotation workflow\] <br> default=false |
+| -u | \[activate featurecount workflow\] <br> default=false |
+| -f | \[HAMR filter\] <br> default=filter_SAM_number_hits.pl |
+| -m | \[HAMR model\] <br> default=euk_trna_mods.Rdata |
+| -Q | \[HAMR minimum quality score: 0-40\] <br> default=30 |
+| -C | \[HAMR minimum coverage: 0-∞\] <br> default=10 |
+| -E | \[HAMR sequencing error: 0-1\] <br> default=0.01 |
+| -P | \[HAMR maximum p-value: 0-1\] <br> default=1 |
+| -F | \[HAMR maximum FDR: 0-1\] <br> default=0.05 |
 | -O | \[Panther [organism taxon ID](http://pantherdb.org/services/oai/pantherdb/supportedgenomes)\] <br> default="3702" |
 | -A | \[Panther [annotation dataset](http://pantherdb.org/services/oai/pantherdb/supportedannotdatasets)\] <br> default="GO:0008150" |
 | -Y | \[Panther test type: FISHER or BINOMIAL\] <br> default="FISHER" |
 | -R | \[Panther correction type: FDR, BONFERRONI, or NONE\] <br> default="FDR" |
-| -T | </path/to/transposable_elements_file\> only required under evolinc MO option |
-| -G | </path/to/CAGE_RNA_file\> only required under evolinc MO option |
-| -D | </path/to/known_lincRNA_file\> only required under evolinc MO option |
-| -m | \[HAMR model\] default=euk_trna_mods.Rdata |
+| -y | \[keep intermediate bam files\] <br> default=false |
+| -q | \[halt program upon completion of checkpoint 2\] <br> default=false |
+| -G | \[attribute used for featurecount\] <br> default="gene_id" |
+| -x | \[max intron length for lncRNA-annotation-unique STAR mapping\] <br> default=NA |
+| -H | \[SERVER alt path for panther\] |
+| -U | \[SERVER alt path for HAMRLNC\] |
+| -W | \[SERVER alt path for GATK\]
+| -S | \[SERVER alt path for HAMR\]
+| -J | \[SERVER alt path for CPC2\]
+| -M | \[SERVER alt path for Rfam\]
 | -h | \[help message\]|
-
 
 ## Input reads
 Read depth of input dataset is an important factor to consider if a user is interested in using HAMRLINC to annotate RNA modification. We recommend a read depth of at least 20M for paired-end reads and 40M for single reads, for diploid genomes. When having lower read depth and replicates, merge the datasets to get more depth of coverage.
 
 ## Reference genome and annotation files
-We recommend that users download the reference genome and annotation files for their sample organism from [ENSEMBL](https://plants.ensembl.org/index.html). This is because, we have observed that the annotation file from other sources for some of the organisms we tested didn't contain annotation for ncRNA transcripts. HAMRLINC relies on the information from the user supplied annotation file for the downstream classification of predicted modified transcripts into groups of RNA subytpes.
+We recommend that users download the reference genome and annotation files for their sample organism from [ENSEMBL](https://plants.ensembl.org/index.html). Annotation files from other sources might not contain certain transcript features like ncRNA. HAMRLINC relies on the information from the user supplied annotation file for the subtype classification of predicted modified transcripts.
 
 ## Gene ontology (GO) term heatmap and predicted enrichment landscape of modified transcripts
-We use [Panther's_API](https://www.pantherdb.org/) for generating the GO term heatmap of modified transcripts. Before activating the flag for this analysis, you need to first check panther's [webiste](http://pantherdb.org/services/oai/pantherdb/supportedgenomes) for a list of panther's supported organisms to be sure that your sample organism is supported. If yes, kindly note the panther taxon ID for your sample organism. Next, check panther's supported annotation dataset [website](http://pantherdb.org/services/oai/pantherdb/supportedannotdatasets) and note the GO function inference ID. For example, Molecular_function ID = "GO:0003674", Biological_process ID = 	"GO:0008150", and Cellular_component = 	"GO:0005575".
+We use [Panther's_API](https://www.pantherdb.org/) to generate the GO terms of modified transcripts. Before activating the flag for this analysis, first check panther's [webiste](http://pantherdb.org/services/oai/pantherdb/supportedgenomes) specification for a list of panther's supported organisms and annotation dataset [website](http://pantherdb.org/services/oai/pantherdb/supportedannotdatasets). Record down the respective ID's and use the corresponding flag of HAMRLNC for the proper panther parameters. For example, to run an GO analysis on the molecular functions in a mouse sample, add flags `-O 10090` and `-A GO:0003674`.
 
 ## Output files
 In addtion to the result files and the files generated by the three core processing workflows integrated in HAMRLINC (HAMR, EVOLINC_I and Featurecount), we retain the last generated file(s) for each preprocessing step of the pipeline. These files can be used in different downstream processing based on the interest of the user.
