@@ -35,6 +35,9 @@ The input folder should contain only your bam files, and nothing else. The progr
 ### -k, -p, -u
 The analysis steps are condensed into three modules, and each of these options can activate one of them. If none of these three flags are included, HAMRLINC will not perform any analysis. 
 
+### Mapping
+HAMRLNC uses STAR as its read aligner. For compatibility and stringency, for `-k` or `-u` arm, STAR will run with the baseline options  `--sjdbOverhang $overhang` `--outFilterMultimapNmax 10`, `--outFilterMismatchNmax $mismatch`, where `$overhang` and `$mismatch` are functions of your inputs. When `-p` arm is activated, an additional STAR run take place with the additional `--outSAMstrandField intronMotif` `--outFilterIntronMotifs RemoveNoncanonical` options, and the output bam file of this run will be used exclusively for lncRNA annotation. This distinction is skipped if user supplies the bam files with the `-D` option. We therefore ask the users to be aware and rational of their mapping specifications if they wish to input bam files.
+
 ## Required Dependencies
 * Linux-based computer, server, or cluster
 * [Docker](https://docs.docker.com/engine/install/)
