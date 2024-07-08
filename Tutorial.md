@@ -9,7 +9,7 @@ To run HAMRLNC, you need to first pull the docker image for the pipeline to your
 
 Pull HAMRLNC docker image. This should take a few minutes depending on your internet speed.
 ```
-docker pull chosenobih/hamrlinc:v0.3
+docker pull chosenobih/hamrlnc:v0.01
 ```
 After building the container, run the code below to be sure that you now have the image on your computer
 ```
@@ -34,9 +34,16 @@ download the annotation file for Arabidopsis thaliana from ENSEMBL
 wget https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-57/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.57.gff3.gz
 gunzip Arabidopsis_thaliana.TAIR10.57.gff3.gz
 ```
-run HAMRLNC in SE mode with SRA IDs. Only the RNA modification annotation analysis arm is activated
+run HAMRLNC with SRA IDs with all three arms activated
 ```
-docker run --rm -v $(pwd):/working-dir -w /working-dir chosenobih/hamrlinc:v0.3 -o hamrlinc_test -c /demo/PRJNA478205.csv -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa -i Arabidopsis_thaliana.TAIR10.57.gff3 -l 50 -n 8 -k
+docker run \
+  --rm -v $(pwd):/working-dir \
+  -w /working-dir chosenobih/hamrlnc:v0.01 \
+  -o test_run \
+  -c /demo/demo_filenames.csv \
+  -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa \
+  -i Arabidopsis_thaliana.TAIR10.59.gff3 \
+  -l 50 -n 8 -k -p -u
 ```
 
 ## Output Interpretation
