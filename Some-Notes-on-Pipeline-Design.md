@@ -27,13 +27,13 @@ In the case of paired end sequencing, ignore the _1 and _2 in your key, and crea
 The input folder should contain only your fastq files, and nothing else. 4 types of suffixes are supported: .fq / .fastq / .fq.gz / .fastq.gz. The program will NOT trim your supplied fastq files by default. If you need additional trimming, use the `-t` flag.
 
 ### -D
-The input folder should contain only your bam files, and nothing else. The program will NOT sort your supplied bam files by default. If your bam files are unsorted, you MUST use the `-b` flag as downstream steps require sorted bam files (sorting is on by default for FASTQ/SRA inputs). If your bam files were obtained using STAR with the default SortedByCoordinate mode, DO NOT sort again here.
+The input folder should contain only your bam files, and nothing else. The program will NOT sort your supplied bam files by default. If your bam files are unsorted, you MUST use the `-b` flag as downstream steps require sorted bam files (sorting is on by default for FASTQ/SRA inputs). If your bam files were obtained using STAR with the default `SortedByCoordinate` mode, DO NOT sort again here.
 
 ### -k, -p, -u
 The analysis steps are condensed into three modules, and each of these options can activate one of them. If none of these three flags are included, HAMRLINC will not perform any analysis. 
 
 ### Mapping
-HAMRLNC uses STAR as its read aligner. For compatibility and stringency, for `-k` or `-u` arm, STAR will run with the baseline options  `--sjdbOverhang $overhang` `--outFilterMultimapNmax 10`, `--outFilterMismatchNmax $mismatch`, where `$overhang` and `$mismatch` are functions of your inputs. When `-p` arm is activated, an additional STAR run take place with the additional `--outSAMstrandField intronMotif` `--outFilterIntronMotifs RemoveNoncanonical` options, and the output bam file of this run will be used exclusively for lncRNA annotation. This distinction is skipped if user supplies the bam files with the `-D` option. We therefore ask the users to be aware and rational of their mapping specifications if they wish to input bam files.
+HAMRLNC uses STAR as its read aligner. For compatibility and stringency, for `-k` or `-u` arm, STAR will run with the baseline options  `--sjdbOverhang $overhang` `--outFilterMultimapNmax 10`, `--outFilterMismatchNmax $mismatch`, where `$overhang` and `$mismatch` are functions of your inputs. When `-p` arm is activated, an additional STAR run will take place with the additional `--outSAMstrandField intronMotif` `--outFilterIntronMotifs RemoveNoncanonical` options, and the output bam file of this run will be used exclusively for lncRNA annotation. This distinction is skipped if user supplies the bam files with the `-D` option. We therefore ask the users to be aware and rational of their mapping specifications if they wish to input bam files.
 
 ## Required Dependencies
 * Linux-based computer, server, or cluster
