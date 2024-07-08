@@ -41,7 +41,7 @@
 | -M | \[SERVER alt path for Rfam\]
 | -h | \[help message\]|
 
-## Input reads
+## Input files
 Read depth of input dataset is an important factor to consider if a user is interested in using HAMRLINC to annotate RNA modification. We recommend a read depth of at least 20M for paired-end reads and 40M for single reads, for diploid genomes. When having lower read depth and replicates, merge the datasets to get more depth of coverage.
 If your read files have differing average read length, or you are combining different batches of sequencing experiments in one analysis, use the shortest average read length for the `-l` argument. 
 
