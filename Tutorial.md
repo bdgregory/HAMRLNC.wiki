@@ -38,23 +38,6 @@ run HAMRLNC in SE mode with SRA IDs. Only the RNA modification annotation analys
 ```
 docker run --rm -v $(pwd):/working-dir -w /working-dir chosenobih/hamrlinc:v0.3 -o hamrlinc_test -c /demo/PRJNA478205.csv -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa -i Arabidopsis_thaliana.TAIR10.57.gff3 -l 50 -n 8 -k
 ```
-## Some Notes on Software Behaviors and Terminal Output
-Please understand that this analysis is time-consuming in its nature, where the time-limiting factors are the individual packages used themselves, like STAR, samtools, or GATK. While we have enabled parallel processing and multicore where possible, in general, the entire run should still take well over an hour, and over 5 hours for large genomes and large sequencing files. To save headaches, we have included several features:
-
-* Every run will automatically create a new log file in your working directory
-* If you ran into an error and the program exited, you have the option to resume from previous checkpoints(beta).
-
----
-Moreover, HAMRLNC can be unambiguously divided into 3 phases.
-### Phase 1: FASTQ Preparation
-HAMRLNC will acquire or locate the fastq file. In the case of SRR accession code, we use SRA-toolkit's fasterq-dump function. Then, HAMRLNC trims each fastq with automatic adaptor detection with trim-galore, a wrapper around cutadapt. Finally, HAMRLNC performs fastqc for quality check. Files generated in this process are found in /datasets/trimmed and /datasets/fastqc. The trimmed fastq files will be used for alignment next.
-
-### Phase 2: Alignment, Pre-processing, MOD/LNC/FeatureCount
-HAMRLNC will use STAR to align each fastq to the provided reference genome. It will then pipe the output through a series of samtools, stringtie2, gffread, and gatk commands to pre-process the bam file as required for HAMR or lncRNA annotation, before running either or both of them. During this phase, you will see \[SAMPLEKEY\] associated with every status message for each sample outputted by HAMRLNC. You will also see numerous lines outputted by each of the packages used. This phase tends to take the longest.
-
-### Phase 3: Post-processing, Visualization
-HAMRLNC will collect sequencing depth information with samtools coverage, call consensus across all replicates for each sample group (we take the union of pairwise intersection), overlap that consensus with the provided genome annotation file and to associate different modifications with regions of an mRNA both structually (3', CDS, 5') and biologically (exon, non-coding). This information will then be summarized into mod_long.csv for the entire experiment (across different sample groups and sequencing methods). HAMRLNC will then generate some plots to help user visualize the spread, abundance, and types of each modification. During this, you might see many warning messages, disregard them, unless an error is reported.
-
 
 ## Output Interpretation
 
