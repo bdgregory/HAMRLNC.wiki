@@ -1,7 +1,6 @@
 Welcome to the HAMRLNC wiki!
 
-For pipeline code visit [HARMLNC GitHub Repo](https://github.com/harrlol/HAMRLNC/tree/main).
-
+For pipeline code visit the [HARMLNC GitHub](https://github.com/harrlol/HAMRLNC) page.
 
 ## Overview
 * HAMRLNC is a multipurpose toolbox that expedites the analysis pipeline for [HAMR](https://github.com/GregoryLab/HAMR), developed by [Paul Ryvkin et al](https://rnajournal.cshlp.org/content/19/12/1684). HAMRLNC aims to make the original method more accessible by automating the tedious pre-processing steps and expanding on its functionalities with built-in post-processing steps, allowing users to visualize epitranscriptomic analysis with experimental condition contexts.
