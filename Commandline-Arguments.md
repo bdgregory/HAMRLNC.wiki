@@ -43,7 +43,7 @@
 | -h | \[help message\]|
 
 ## Input files
-Read depth of input dataset is an important factor to consider if a user is interested in using HAMRLINC to annotate RNA modification. We recommend a read depth of at least 20M for paired-end reads and 40M for single reads, for diploid genomes. When having lower read depth and replicates, merge the datasets to get more depth of coverage. \n
+Read depth of input dataset is an important factor to consider if a user is interested in using HAMRLINC to annotate RNA modification. We recommend a read depth of at least 20M for paired-end reads and 40M for single reads, for diploid genomes. When having lower read depth and replicates, merge the datasets to get more depth of coverage. <br>
 HAMRLNC uses [seqkit](https://github.com/shenwei356/seqkit) to automatically detect the read lengths of your input fastq's. If your inputs have differing average read length, or you are combining different batches of sequencing experiments in one analysis, the minimum of them will be used. This ensures a stringent mapping step. You can also specify this using the `-l` option. 
 
 ## Reference genome and annotation files
