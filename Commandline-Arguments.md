@@ -7,8 +7,8 @@
 | -c | \<filenames for each fastq.csv\> <br> a csv file that corresponds each srr code (or name of fastq file) to your desired nomenclature for each read |
 | -g | \<reference genome.fa> <br> a fasta file of the genome of the model organism |
 | -i | \<reference genome annotation.gff3> <br> a gff3 file of the genome of the model organism, note we require gff3 instead of gtf |
-| `-l` | \<read length\> <br> an integer, the read length of this sequencing experiment, if non-unanimous use the shortest length |
 | Optional |
+| `-l` | \<minimum average read length\> <br> average: auto-detect |
 | -n | \[number of threads\] <br> default=4 |
 | -r | \[perform fastqc\] <br> default=false |
 | -d | \[raw fastq folder\] <br> default=NA |
@@ -44,7 +44,7 @@
 
 ## Input files
 Read depth of input dataset is an important factor to consider if a user is interested in using HAMRLINC to annotate RNA modification. We recommend a read depth of at least 20M for paired-end reads and 40M for single reads, for diploid genomes. When having lower read depth and replicates, merge the datasets to get more depth of coverage.
-If your read files have differing average read length, or you are combining different batches of sequencing experiments in one analysis, use the shortest average read length for the `-l` argument. 
+HAMRLNC uses [seqkit](https://github.com/shenwei356/seqkit) to automatically detect the read lengths of your input fastq's. If your inputs have differing average read length, or you are combining different batches of sequencing experiments in one analysis, the minimum of them will be used. This ensures a stringent mapping step. You can also specify this using the `-l` option. 
 
 ## Reference genome and annotation files
 We recommend that users download the reference genome and annotation files for their sample organism from [ENSEMBL](https://plants.ensembl.org/index.html). Annotation files from other sources might not contain certain transcript features like ncRNA. HAMRLINC relies on the information from the user supplied annotation file for the subtype classification of predicted modified transcripts.
