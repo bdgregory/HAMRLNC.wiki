@@ -21,7 +21,7 @@ Your output should be similar to the image below:
 
 clone HAMRLNC repo
 ```
-git clone https://github.com/chosenobih/HAMRLINC.git
+git clone https://github.com/harrlol/HAMRLNC
 cd HAMRLNC
 ```
 download the genome file for Arabidopsis thaliana from ENSEMBL
@@ -38,7 +38,7 @@ run HAMRLNC with SRA IDs with all three arms activated
 ```
 docker run \
   --rm -v $(pwd):/working-dir \
-  -w /working-dir chosenobih/hamrlnc:v0.01 \
+  -w /working-dir chosenobih/hamrlnc:v0.02 \
   -o test_run \
   -c /demo/demo_filenames.csv \
   -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa \
