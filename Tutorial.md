@@ -9,7 +9,7 @@ To run HAMRLNC, you need to first pull the docker image for the pipeline to your
 
 Pull HAMRLNC docker image. This should take a few minutes depending on your internet speed.
 ```
-docker pull chosenobih/hamrlnc:v0.01
+docker pull chosenobih/hamrlnc:v0.02
 ```
 After building the container, run the code below to be sure that you now have the image on your computer
 ```
@@ -22,7 +22,7 @@ Your output should be similar to the image below:
 clone HAMRLNC repo
 ```
 git clone https://github.com/chosenobih/HAMRLINC.git
-cd HAMRLINC
+cd HAMRLNC
 ```
 download the genome file for Arabidopsis thaliana from ENSEMBL
 ```
