@@ -22,4 +22,54 @@ docker run \
   -h
 ```
 
-Alternatively, HAMRLNC can also be run on a server without docker. Please see the [for_server](https://github.com/harrlol/HAMRLNC/tree/main/for_server) directory in the pipeline repo for a step-by-step guild.
+## Direct Execution
+Alternatively, HAMRLNC can also be run directly through downloading this GitHub repository and making the shell file executable. This does, however, require the user to manually download any necessary dependencies, create and build a condo environment, and accurately provide the path to dependencies as arguments to HAMRLNC. Users might wish to utilize this option if they have access to a cluster computing environment, if they are familiar with computational pipelines, or if they wish to partake in developing this pipeline. See below for a tutorial.
+
+The below example applies to a domain name `@cloud-compute.com` with the username `abc123`
+
+Pull the repo into your working directory
+```
+git clone https://github.com/harrlol/HAMRLNC.git
+```
+
+Create a local conda environment
+```
+conda create --name hamrlnc --file /path/to/HAMRLNC/for_server/req.txt
+conda activate hamrlnc
+```
+
+Create a working directory for this tryout project
+```
+mkdir /path/to/tryout
+```
+
+Clone the necessary GitHub repos
+```
+git clone https://github.com/harrlol/HAMRLINC.git
+git clone https://github.com/harrlol/HAMR.git
+git clone https://github.com/pantherdb/pantherapi-pyclient.git
+wget https://github.com/broadinstitute/gatk/releases/download/4.3.0.0/gatk-4.3.0.0.zip
+unzip gatk-4.3.0.0.zip
+cd
+```
+
+Download genome and annotation files to your working directory
+```
+wget https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-57/fasta/arabidopsis_thaliana/dna/Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz -P /tryout
+gunzip /tryout/Arabidopsis_thaliana.TAIR10.dna.toplevel.fa.gz
+wget https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-57/gff3/arabidopsis_thaliana/Arabidopsis_thaliana.TAIR10.57.gff3.gz -P /tryout
+gunzip /tryout/Arabidopsis_thaliana.TAIR10.57.gff3.gz
+```
+
+Call hamrlinc
+```
+cd /tryout
+/HAMRLNC/HAMRLNC.sh \
+    -o project_content \
+    -c PRJNA478205.csv \
+    -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa \
+    -i Arabidopsis_thaliana.TAIR10.57.gff3 \
+    -l 50 -n 10 -k \
+    -S /HAMR \
+    -H /pantherapi-pyclient/pthr_go_annots.py
+```
