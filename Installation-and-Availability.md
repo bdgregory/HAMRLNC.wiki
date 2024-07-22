@@ -1,3 +1,4 @@
+** Docker Distribution
 HAMRLNC is primarily provided as a docker image and we highly recommend running HAMRLNC via docker. If you are not familiar with container technology and would like to learn the basics, please check out [CyVerse Container & Cloud Native Camp Documentation](https://cc.cyverse.org/). It is open source. Dig in! Please see this [page](https://docs.docker.com/engine/install/) for direction on how to install docker on your computer if you don't already have it installed.
 To run HAMRLNC on your unix based OS, you need to first pull the pipeline's [docker image](https://hub.docker.com/r/chosenobih/hamrlnc/tags) to your computer or build the pipeline's docker image using the [Dockerfile](https://github.com/harrlol/HAMRLNC/blob/main/Dockerfile) in the pipeline repo
 
