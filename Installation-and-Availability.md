@@ -23,7 +23,7 @@ docker run \
 ```
 
 ## Direct Execution
-Alternatively, HAMRLNC can also be run directly through downloading this GitHub repository and making the shell file executable. This does, however, require the user to manually download any necessary dependencies, create and build a condo environment, and accurately provide the path to dependencies as arguments to HAMRLNC. Users might wish to utilize this option if they have access to a cluster computing environment, if they are familiar with computational pipelines, or if they wish to partake in developing this pipeline. See below for a tutorial.
+Alternatively, HAMRLNC can also be run directly through downloading this GitHub repository and making the shell file executable. This does, however, require the user to manually download any necessary dependencies, create and build a conda environment, and accurately provide the path to dependencies as arguments to HAMRLNC. Users might wish to utilize this option if they have access to a cluster computing environment, if they are familiar with computational pipelines, or if they wish to partake in developing this pipeline. See below for a tutorial.
 
 Pull the repo into your working directory
 ```
