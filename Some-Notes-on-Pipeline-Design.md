@@ -24,7 +24,7 @@ In the case of paired end sequencing, ignore the _1 and _2 in your key, and crea
 | 2024-1-2-soy-illumina3000-XYZ | soyWT_mRNA_rep1 |
 
 ## -d
-The input folder should contain only your fastq files, and nothing else. 4 types of suffixes are supported: .fq / .fastq / .fq.gz / .fastq.gz. The program will NOT trim your supplied fastq files by default. If you need additional trimming, use the `-t` flag.
+The input folder should contain only one count of each of your fastq files, and nothing else. 4 types of suffixes are supported: .fq / .fastq / .fq.gz / .fastq.gz. The program will NOT trim your supplied fastq files by default. If you need additional trimming, use the `-t` flag.
 
 ## -D
 The input folder should contain only your bam files, and nothing else. The program will NOT sort your supplied bam files by default. If your bam files are unsorted, you MUST use the `-b` flag as downstream steps require sorted bam files (sorting is on by default for FASTQ/SRA inputs). If your bam files were obtained using STAR with the default `SortedByCoordinate` mode, DO NOT sort again here.
