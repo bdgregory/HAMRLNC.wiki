@@ -43,7 +43,7 @@ mkdir /path/to/tryout
 
 Clone the necessary GitHub repos
 ```
-git clone https://github.com/harrlol/HAMRLINC.git
+git clone https://github.com/harrlol/HAMRLNC.git
 git clone https://github.com/harrlol/HAMR.git
 git clone https://github.com/pantherdb/pantherapi-pyclient.git
 wget https://github.com/broadinstitute/gatk/releases/download/4.3.0.0/gatk-4.3.0.0.zip
@@ -59,7 +59,7 @@ wget https://ftp.ensemblgenomes.ebi.ac.uk/pub/plants/release-57/gff3/arabidopsis
 gunzip /tryout/Arabidopsis_thaliana.TAIR10.57.gff3.gz
 ```
 
-Call hamrlinc
+Call hamrlnc
 ```
 cd /tryout
 /HAMRLNC/HAMRLNC.sh \
