@@ -61,6 +61,9 @@ Fig 1: Bar plots of the total abundance of HAMR predicted modifications by sampl
 Fig 2: (a-g) Bar plots of the abundance of HAMR predicted modification classes by sample groups in CDS, exon, 5`UTR, gene, ncRNA, primary mRNA, and 3` UTR regions. (h) Number of HAMR predicted modifications per gene region
 
 
+NOTE: Under -p mode, the modifications found on predicted lncRNAs can be potentially duplicated because we have decided to keep all isoforms (see line 4011-4016 in table below for one such example). Under most circumstances, only the primary isoform is kept for relevant libraries, thus each count of modification does not involve duplications.
+![screenshot_from_2024-08-24_15-34-17_720](https://github.com/user-attachments/assets/51cac30a-88e0-414f-90d2-1958fdd5000a)
+
 
 ![fig_3](https://github.com/chosenobih/HAMRLINC/assets/50637858/e8fc1646-1213-417c-80c0-e9657c712b9b)
 
