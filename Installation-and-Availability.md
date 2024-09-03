@@ -4,21 +4,21 @@ To run HAMRLNC on your Unix-based OS, you need to first pull the pipeline's [doc
 
 Pull HAMRLNC docker image. This should take a few minutes depending on your internet speed.
 ```
-docker pull chosenobih/hamrlnc:v0.02
+docker pull chosenobih/hamrlnc:v0.04
 ```
 
 After pulling the image, run the code below to be sure that you now have the image on your computer
 ```
 docker image ls
 ``` 
-![HAMRLNC_docker](https://github.com/user-attachments/assets/902b0b20-1b31-4bec-a68f-d17415ad01f6)
+![Screenshot from 2024-09-03 16-24-48](https://github.com/user-attachments/assets/11a39c54-a249-46cd-a7b7-72329f649dd0)
 
 
 Print the help function of HAMRLNC
 ```
 docker run \
   --rm -v $(pwd):/working-dir \
-  -w /working-dir chosenobih/hamrlnc:v0.02 \
+  -w /working-dir chosenobih/hamrlnc:v0.04 \
   -h
 ```
 
@@ -67,7 +67,7 @@ cd /tryout
     -c PRJNA478205.csv \
     -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa \
     -i Arabidopsis_thaliana.TAIR10.57.gff3 \
-    -l 50 -n 10 -k \
+    -l 50 -n 10 -k -r -t \
     -S /HAMR \
     -H /pantherapi-pyclient/pthr_go_annots.py
 ```
