@@ -9,14 +9,15 @@ To run HAMRLNC, you need to first pull the docker image for the pipeline to your
 
 Pull HAMRLNC docker image. This should take a few minutes depending on your internet speed.
 ```
-docker pull chosenobih/hamrlnc:v0.02
+docker pull chosenobih/hamrlnc:v0.04
 ```
 After building the container, run the code below to be sure that you now have the image on your computer
 ```
 docker image ls
 ```
 Your output should be similar to the image below:
-![docker_img_ls](https://github.com/chosenobih/HAMRLINC/assets/50637858/558c9363-c130-4fbb-bf9e-80281ff8ece0)
+
+![Screenshot from 2024-09-03 16-24-48](https://github.com/user-attachments/assets/8c837222-3e18-4c27-9d94-9ba545c82e5d)
 
 
 clone HAMRLNC repo
@@ -38,12 +39,12 @@ run HAMRLNC with SRA IDs with all three arms activated
 ```
 docker run \
   --rm -v $(pwd):/working-dir \
-  -w /working-dir chosenobih/hamrlnc:v0.02 \
+  -w /working-dir chosenobih/hamrlnc:v0.04 \
   -o test_run \
   -c /demo/demo_filenames.csv \
   -g Arabidopsis_thaliana.TAIR10.dna.toplevel.fa \
   -i Arabidopsis_thaliana.TAIR10.59.gff3 \
-  -l 50 -n 8 -k -p -u
+  -l 50 -n 8 -k -p -u -r -t
 ```
 
 ## Output Interpretation
