@@ -51,13 +51,11 @@ docker run \
 
 All outputs of HAMRLNC are organized in corresponding subdirectories of the output directory. When run with all three core processing enabled, HAMRLINC produces ten subdirectories in the output directory. Three subdirectories contain key intermediates like genome index files, trimmed fastq files and bed files, which can be used in various downstream processing of the user’s choice. Three other subdirectories contain the raw output for each of the three core functionalities; one last subdirectory contains the visualizations and post-HAMR analysis results.
 
-
-![hamrlnc_fig1](https://github.com/user-attachments/assets/b93f35aa-5a7e-40f3-966e-25cf99ecc509)
+![hamrlnc_fig1](https://github.com/user-attachments/assets/44cf8f7c-ccc5-4435-a892-272e802d21b5)
 
 Fig. 1 (a-g) Bar plots of the total abundance of HAMR predicted modifications by sample groups in CDS, exon, 5’ UTR, gene, ncRNA, primary mRNA, 3’ UTR regions
 
-
-![hamrlnc_fig2](https://github.com/user-attachments/assets/dc9ae054-7125-4202-873e-e21f4da40d95)
+![hamrlnc_fig2](https://github.com/user-attachments/assets/067a5552-8296-46e5-8282-ef46c21a49dc)
 
 Fig. 2 (a-b)  Bar plots of HAMR predicted modification abundance located in different ncRNA types and RNA subtypes
 
@@ -65,17 +63,14 @@ Fig. 2 (a-b)  Bar plots of HAMR predicted modification abundance located in diff
 NOTE: Under -p mode, the modifications found on predicted lncRNAs can be potentially duplicated because we have decided to keep all isoforms (see line 4011-4016 in table below for one such example). For all other overlapped libraries, only the primary isoform is kept, thus each count of modification does not involve duplications.
 ![screenshot_from_2024-08-24_15-34-17_720](https://github.com/user-attachments/assets/51cac30a-88e0-414f-90d2-1958fdd5000a)
 
-
-![hamrlnc_fig3](https://github.com/user-attachments/assets/7587a183-7cfb-4eab-b7f3-4af63bc246ca)
+![hamrlnc_fig3](https://github.com/user-attachments/assets/c630360d-6d10-48b2-ab64-157cd34ee88f)
 
 Fig. 3 (a-g) Bar plots of the abundance of HAMR predicted modification classes by sample groups in CDS, exon, 5’ UTR, gene, ncRNA, primary mRNA, 3’ UTR regions.  (h) Number of HAMR predicted modifications per gene region.
 
-
-![hamrlnc_fig4](https://github.com/user-attachments/assets/4b82508f-b594-44d7-be32-9b3a482fa704)
+![hamrlnc_fig4](https://github.com/user-attachments/assets/7476b39b-61c7-4f86-a10f-9372f1b9eca3)
 
 Fig. 4 (a) Distribution of modification types in gene regions by sample groups. (b) Distribution of modification types in gene regions.
 
-
-![GOheatmap_mod](https://github.com/user-attachments/assets/29942a33-73c9-41c9-92ee-280e95696b83)
+![hamrlnc_fig5](https://github.com/user-attachments/assets/73d1ce36-1a36-40c8-9694-0422f381cb5f)
 
 Fig. 5 GO term heatmap and predicted enrichment landscape
